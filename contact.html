@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me | Angela Andilan</title>
+
+    <!-- Leaflet CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fffaf6;
+            color: #493a35;
+        }
+
+        header {
+            background: #493a35;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            font-family: Georgia, serif;
+            font-size: 25px;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #e6bda8;
+        }
+
+        .contact-container {
+            width: 85%;
+            max-width: 1100px;
+            margin: 50px auto;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .page-title h1 {
+            font-family: Georgia, serif;
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .page-title p {
+            color: #806b60;
+            line-height: 1.6;
+        }
+
+        .contact-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #eadbd2;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .contact-card h3 {
+            color: #986b56;
+            margin-bottom: 12px;
+            font-size: 17px;
+        }
+
+        .contact-card p {
+            font-size: 14px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .map-section {
+            margin-top: 35px;
+        }
+
+        .map-section h2 {
+            font-family: Georgia, serif;
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .map-section p {
+            color: #806b60;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        #map {
+            width: 100%;
+            height: 500px;
+            border-radius: 15px;
+            border: 2px solid #986b56;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            z-index: 1;
+        }
+
+        /* Always-visible location labels */
+        .location-label {
+            background: white;
+            color: #493a35;
+            border: 1px solid #986b56;
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 12px;
+            font-weight: bold;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        .location-label::before {
+            border-top-color: #986b56;
+        }
+
+        footer {
+            background: #493a35;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 55px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .contact-container {
+                width: 90%;
+            }
+
+            .page-title h1 {
+                font-size: 30px;
+            }
+
+            #map {
+                height: 420px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>Angela Andilan</h2>
+
+        <nav>
+            <a href="index.html">HOME</a>
+            <a href="about.html">ABOUT ME</a>
+            <a href="skills.html">SKILLS</a>
+            <a href="portfolio.html">PORTFOLIO</a>
+            <a href="contact.html" class="active">CONTACT</a>
+        </nav>
+    </header>
+
+    <main class="contact-container">
+
+        <section class="page-title">
+            <h1>Get In Touch</h1>
+            <p>
+                Feel free to contact me through the information below.
+                I would be happy to connect with you!
+            </p>
+        </section>
+
+        <section class="contact-details">
+
+            <div class="contact-card">
+                <h3>Email Address</h3>
+                <p>nalidnaangela@gmail.com</p>
+            </div>
+
+            <div class="contact-card">
+                <h3>Facebook</h3>
+                <p>Angela Mancawan Andilan</p>
+            </div>
+
+            <div class="contact-card">
+                <h3>Location</h3>
+                <p>Lingion, Manolo Fortich, Bukidnon, Philippines</p>
+            </div>
+
+        </section>
+
+        <section class="map-section">
+            <h2>Explore My Location</h2>
+            <p>
+                Here are some public places and landmarks around Lingion,
+                Manolo Fortich, Bukidnon.
+            </p>
+
+            <div id="map"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Angela Andilan. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Leaflet JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+        // Initialize the map
+        var map = L.map('map').setView([8.402832, 124.888166], 17);
+
+        // Add OpenStreetMap tiles
+
+   
+L.tileLayer(
+    'https://tile.openstreetmap.de/{z}/{x}/{y}.png',
+    {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap contributors'
+    }
+).addTo(map);
+
+
+
+        // Location data
+        var locations = [
+            {
+                name: "Lingion Covered Court",
+                lat: 8.402832,
+                lng: 124.888166,
+                description: "Public covered court in Lingion."
+            },
+            {
+                name: "ROLLO's PLACE",
+                lat: 8.402278,
+                lng: 124.885967,
+                description: "Farm located in Zone 1B, Lingion."
+            },
+            {
+                name: "Lingion Elementary School",
+                lat: 8.401291,
+                lng: 124.887286,
+                description: "Elementary school in Lingion."
+            },
+            {
+                name: "Pantorial Farm",
+                lat: 8.403435,
+                lng: 124.890394,
+                description: "Farm near Lingion."
+            },
+            {
+                name: "Eric's FarmView Place",
+                lat: 8.404317,
+                lng: 124.888813,
+                description: "FarmView destination in Lingion."
+            },
+            {
+                name: "Ebenezer Baptist Church",
+                lat: 8.404011,
+                lng: 124.889066,
+                description: "Fundamental Baptist Church in Lingion."
+            }
+        ];
+
+        // Add markers, permanent labels, and popups
+        locations.forEach(function(location, index) {
+
+            var marker = L.marker([
+                location.lat,
+                location.lng
+            ]).addTo(map);
+
+            // Show the location name all the time
+            marker.bindTooltip(location.name, {
+                permanent: true,
+                direction: "top",
+                offset: [0, -30],
+                className: "location-label"
+            });
+
+            // Show description when marker is clicked
+            marker.bindPopup(
+                "<b>" + location.name + "</b><br>" +
+                location.description
+            );
+
+            // Automatically open the first location
+            if (index === 0) {
+                marker.openPopup();
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
